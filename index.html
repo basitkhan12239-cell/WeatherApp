@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-image"></div>
+  <div class="bg-overlay"></div>
+
+  <div class="container">
+    <div class="header">
+      <div class="live-badge">
+        <div class="live-dot"></div>
+        Live Weather
+      </div>
+      <h1>Weather App</h1>
+      <p>Real-time weather data worldwide</p>
+    </div>
+
+    <form class="search-bar" id="searchForm">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="cityInput" placeholder="Search city..." spellcheck="false" />
+      <button type="submit" class="search-btn" id="searchBtn">Search</button>
+    </form>
+
+    <div id="errorBox" class="error-box hidden"></div>
+
+    <div id="loadingBox" class="empty-state hidden">
+      <div class="icon-box">☁️</div>
+      <p>Fetching weather data...</p>
+    </div>
+
+    <div id="weatherResult" class="hidden animate-slide-up">
+      <div class="glass-card">
+        <div class="inner-glow"></div>
+        <div class="location-badge">📍 <span id="location"></span></div>
+        <div class="weather-icon" id="weatherIcon"></div>
+        <div class="temp" id="temp"></div>
+        <p class="description" id="description"></p>
+        <div class="feels-like">🌡️ Feels like <span id="feelsLike"></span></div>
+      </div>
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-icon humidity">💧</div>
+          <p class="stat-value"><span id="humidity"></span><span>%</span></p>
+          <p class="stat-label">Humidity</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon wind">💨</div>
+          <p class="stat-value"><span id="windSpeed"></span><span> km/h</span></p>
+          <p class="stat-label">Wind Speed</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="emptyState" class="empty-state">
+      <div class="icon-box">☀️</div>
+      <p>Search for a city to get started</p>
+    </div>
+
+    <p class="footer">Powered by OpenWeatherMap</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
